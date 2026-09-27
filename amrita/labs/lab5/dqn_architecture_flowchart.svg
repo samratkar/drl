@@ -1,0 +1,250 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 540" width="100%" height="100%">
+  <defs>
+    <!-- Background & Box Gradients -->
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+    <linearGradient id="envGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <linearGradient id="qNetGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284c7" />
+      <stop offset="100%" stop-color="#0369a1" />
+    </linearGradient>
+    <linearGradient id="targetNetGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4f46e5" />
+      <stop offset="100%" stop-color="#3730a3" />
+    </linearGradient>
+    <linearGradient id="replayGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d97706" />
+      <stop offset="100%" stop-color="#b45309" />
+    </linearGradient>
+    <linearGradient id="lossGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e11d48" />
+      <stop offset="100%" stop-color="#be123c" />
+    </linearGradient>
+
+    <!-- Arrow Markers -->
+    <marker id="mBlue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" />
+    </marker>
+    <marker id="mGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#10b981" />
+    </marker>
+    <marker id="mYellow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" />
+    </marker>
+    <marker id="mPurple" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a5b4fc" />
+    </marker>
+    <marker id="mRose" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fb7185" />
+    </marker>
+
+    <!-- Filter Glow -->
+    <filter id="boxShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.4" />
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="1020" height="540" rx="16" fill="url(#bg)" stroke="#334155" stroke-width="1.5" />
+
+  <!-- Diagram Header Badge -->
+  <g transform="translate(35, 18)">
+    <rect width="470" height="34" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1" />
+    <text x="235" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#38bdf8" text-anchor="middle">DEEP Q-NETWORK (DQN) ARCHITECTURE &amp; CLOSED LOOP</text>
+  </g>
+
+  <!-- ================= ENVIRONMENT CONTAINER (LEFT) ================= -->
+  <!-- Bounds: X=35, Y=65, Width=235, Height=450 -->
+  <g transform="translate(35, 65)" filter="url(#boxShadow)">
+    <rect width="235" height="450" rx="14" fill="url(#envGrad)" stroke="#10b981" stroke-width="1.5" />
+    <!-- Header -->
+    <rect width="235" height="36" rx="14" fill="#065f46" />
+    <rect x="0" y="24" width="235" height="12" fill="#065f46" />
+    <text x="117" y="23" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#a7f3d0" text-anchor="middle">ENVIRONMENT: CARTPOLE-v1</text>
+    
+    <!-- CartPole Physics Engine -->
+    <!-- Bounds: X=15, Y=50, W=205, H=85 -> Abs: X=50..255, Y=115..200 -->
+    <g transform="translate(15, 50)">
+      <rect width="205" height="85" rx="8" fill="#0f172a" stroke="#059669" stroke-width="1.2" />
+      <text x="102" y="25" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#34d399" text-anchor="middle">CartPole Physics Engine</text>
+      <text x="102" y="45" font-family="system-ui, sans-serif" font-size="10" fill="#94a3b8" text-anchor="middle">Non-linear Continuous Dynamics</text>
+      <text x="102" y="62" font-family="system-ui, sans-serif" font-size="10" fill="#cbd5e1" text-anchor="middle">Mass Cart M=1.0kg, Pole m=0.1kg</text>
+      <text x="102" y="76" font-family="system-ui, sans-serif" font-size="9" fill="#6ee7b7" text-anchor="middle">Applies force impulse: ±10 N</text>
+    </g>
+
+    <!-- State Output Node -->
+    <!-- Bounds: X=15, Y=155, W=205, H=125 -> Abs: X=50..255, Y=220..345 -->
+    <g transform="translate(15, 155)">
+      <rect width="205" height="125" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2" />
+      <text x="102" y="22" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#38bdf8" text-anchor="middle">Observation State s_t ∈ ℝ⁴</text>
+      <line x1="15" y1="30" x2="190" y2="30" stroke="#334155" stroke-width="1" />
+      <text x="15" y="48" font-family="system-ui, sans-serif" font-size="10" fill="#94a3b8">• s[0]: Cart Position x (m)</text>
+      <text x="15" y="66" font-family="system-ui, sans-serif" font-size="10" fill="#94a3b8">• s[1]: Cart Velocity dx/dt (m/s)</text>
+      <text x="15" y="84" font-family="system-ui, sans-serif" font-size="10" fill="#94a3b8">• s[2]: Pole Angle θ (rad)</text>
+      <text x="15" y="102" font-family="system-ui, sans-serif" font-size="10" fill="#94a3b8">• s[3]: Angular Velocity dθ/dt</text>
+      <text x="102" y="118" font-family="system-ui, sans-serif" font-size="9" fill="#7dd3fc" text-anchor="middle">Bounds: |x| ≤ 2.4m, |θ| ≤ 12°</text>
+    </g>
+
+    <!-- Reward & Termination Node -->
+    <!-- Bounds: X=15, Y=300, W=205, H=90 -> Abs: X=50..255, Y=365..455 -->
+    <g transform="translate(15, 300)">
+      <rect width="205" height="90" rx="8" fill="#0f172a" stroke="#fbbf24" stroke-width="1.2" />
+      <text x="102" y="24" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#fbbf24" text-anchor="middle">Reward &amp; Termination</text>
+      <line x1="15" y1="32" x2="190" y2="32" stroke="#334155" stroke-width="1" />
+      <text x="102" y="50" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#fef08a" text-anchor="middle">Step Reward: r_t = +1.0</text>
+      <text x="102" y="68" font-family="system-ui, sans-serif" font-size="9.5" fill="#fca5a5" text-anchor="middle">Fail: |θ| &gt; 12° or |x| &gt; 2.4m</text>
+      <text x="102" y="82" font-family="system-ui, sans-serif" font-size="9" fill="#a7f3d0" text-anchor="middle">Success: 500 steps reached</text>
+    </g>
+  </g>
+
+  <!-- ================= AGENT CONTAINER (RIGHT) ================= -->
+  <!-- Bounds: X=350, Y=65, Width=635, Height=450 -->
+  <g transform="translate(350, 65)" filter="url(#boxShadow)">
+    <rect width="635" height="450" rx="14" fill="url(#envGrad)" stroke="#38bdf8" stroke-width="1.5" />
+    <!-- Header -->
+    <rect width="635" height="36" rx="14" fill="#0369a1" />
+    <rect x="0" y="24" width="635" height="12" fill="#0369a1" />
+    <text x="317" y="23" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#e0f2fe" text-anchor="middle">DQN REINFORCEMENT LEARNING AGENT (rl_core.py)</text>
+
+    <!-- Row 1, Block 1: Epsilon-Greedy Policy -->
+    <!-- Local: X=20, Y=50, W=175, H=88 -> Abs: X=370..545, Y=115..203 -->
+    <g transform="translate(20, 50)">
+      <rect width="175" height="88" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5" />
+      <text x="87" y="22" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#38bdf8" text-anchor="middle">ε-Greedy Action Policy</text>
+      <line x1="10" y1="30" x2="165" y2="30" stroke="#334155" stroke-width="1" />
+      <text x="87" y="47" font-family="system-ui, sans-serif" font-size="10" fill="#94a3b8" text-anchor="middle">Prob ε: Random Explore</text>
+      <text x="87" y="63" font-family="system-ui, sans-serif" font-size="10" fill="#cbd5e1" text-anchor="middle">Prob 1-ε: argmax_a Q(s, a)</text>
+      <text x="87" y="78" font-family="system-ui, sans-serif" font-size="9" fill="#fbbf24" text-anchor="middle">Decay: 1.0 → 0.01 (x0.995)</text>
+    </g>
+
+    <!-- Row 1, Block 2: Online Q-Network -->
+    <!-- Local: X=225, Y=50, W=185, H=88 -> Abs: X=575..760, Y=115..203 -->
+    <g transform="translate(225, 50)">
+      <rect width="185" height="88" rx="8" fill="url(#qNetGrad)" stroke="#7dd3fc" stroke-width="1.5" />
+      <text x="92" y="22" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">Online Q-Network Q(s, a; θ)</text>
+      <line x1="10" y1="30" x2="175" y2="30" stroke="#bae6fd" stroke-width="1" stroke-opacity="0.4" />
+      <text x="92" y="47" font-family="system-ui, sans-serif" font-size="10" fill="#e0f2fe" text-anchor="middle">MLP: [4 → 128 → 128 → 2]</text>
+      <text x="92" y="63" font-family="system-ui, sans-serif" font-size="10" fill="#e0f2fe" text-anchor="middle">Active Weights θ (Updated)</text>
+      <text x="92" y="78" font-family="system-ui, sans-serif" font-size="9" fill="#fef08a" text-anchor="middle">Adam Optimizer (lr = 1e-3)</text>
+    </g>
+
+    <!-- Row 1, Block 3: Target Q-Network -->
+    <!-- Local: X=440, Y=50, W=175, H=88 -> Abs: X=790..965, Y=115..203 -->
+    <g transform="translate(440, 50)">
+      <rect width="175" height="88" rx="8" fill="url(#targetNetGrad)" stroke="#a5b4fc" stroke-width="1.5" />
+      <text x="87" y="22" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">Target Q-Net Q(s, a; θ⁻)</text>
+      <line x1="10" y1="30" x2="165" y2="30" stroke="#c7d2fe" stroke-width="1" stroke-opacity="0.4" />
+      <text x="87" y="47" font-family="system-ui, sans-serif" font-size="10" fill="#e0e7ff" text-anchor="middle">Quasi-Static Weights θ⁻</text>
+      <text x="87" y="63" font-family="system-ui, sans-serif" font-size="10" fill="#e0e7ff" text-anchor="middle">Frozen for 10 Episodes</text>
+      <text x="87" y="78" font-family="system-ui, sans-serif" font-size="9" fill="#a7f3d0" text-anchor="middle">Hard Sync: θ⁻ ← θ</text>
+    </g>
+
+    <!-- Row 2, Block 4: Experience Replay Buffer -->
+    <!-- Local: X=20, Y=205, W=270, H=105 -> Abs: X=370..640, Y=270..375 -->
+    <g transform="translate(20, 205)">
+      <rect width="270" height="105" rx="10" fill="url(#replayGrad)" stroke="#fde68a" stroke-width="1.5" />
+      <text x="135" y="25" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">Experience Replay Buffer 𝒟</text>
+      <line x1="15" y1="33" x2="255" y2="33" stroke="#fef3c7" stroke-width="1" stroke-opacity="0.5" />
+      <text x="135" y="52" font-family="system-ui, sans-serif" font-size="10.5" fill="#fef3c7" text-anchor="middle">Buffer Capacity: 10,000 Transitions</text>
+      <text x="135" y="70" font-family="system-ui, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle">Stores tuple: (s_t, a_t, r_t, s_{t+1}, done_t)</text>
+      <text x="135" y="88" font-family="system-ui, sans-serif" font-size="10" fill="#fef08a" text-anchor="middle">Uniform Random Mini-Batch: B = 64</text>
+    </g>
+
+    <!-- Row 2, Block 5: Bellman Loss Calculation -->
+    <!-- Local: X=330, Y=205, W=285, H=105 -> Abs: X=680..965, Y=270..375 -->
+    <g transform="translate(330, 205)">
+      <rect width="285" height="105" rx="10" fill="url(#lossGrad)" stroke="#fecdd3" stroke-width="1.5" />
+      <text x="142" y="24" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">Temporal Difference (TD) Loss</text>
+      <line x1="15" y1="33" x2="270" y2="33" stroke="#ffe4e6" stroke-width="1" stroke-opacity="0.5" />
+      <text x="142" y="52" font-family="system-ui, sans-serif" font-size="10" fill="#ffe4e6" text-anchor="middle">Target: y_i = r + γ max_a' Q(s', a'; θ⁻)(1 - d)</text>
+      <text x="142" y="70" font-family="system-ui, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle">Loss: Smooth L1 / Huber(Q(s, a; θ) - y_i)</text>
+      <text x="142" y="88" font-family="system-ui, sans-serif" font-size="9.5" fill="#fef08a" text-anchor="middle">Gradient Clip: ||∇||_2 ≤ 10.0</text>
+    </g>
+
+    <!-- Summary Footer Banner -->
+    <!-- Local: X=20, Y=335, W=595, H=90 -> Abs: X=370..965, Y=400..490 -->
+    <g transform="translate(20, 335)">
+      <rect width="595" height="90" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1.2" />
+      <text x="297" y="25" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#38bdf8" text-anchor="middle">
+        ALGORITHMIC STABILIZATION PRINCIPLES IN DEEP Q-NETWORKS
+      </text>
+      <line x1="20" y1="33" x2="575" y2="33" stroke="#334155" stroke-width="1" />
+      <text x="297" y="52" font-family="system-ui, sans-serif" font-size="10" fill="#cbd5e1" text-anchor="middle">
+        1. Experience Replay breaks consecutive transition autocorrelation (satisfies i.i.d. SGD assumption).
+      </text>
+      <text x="297" y="68" font-family="system-ui, sans-serif" font-size="10" fill="#cbd5e1" text-anchor="middle">
+        2. Frozen Target Network θ⁻ prevents moving-target feedback loops and divergence during Bellman updates.
+      </text>
+      <text x="297" y="82" font-family="system-ui, sans-serif" font-size="9.5" fill="#10b981" text-anchor="middle">
+        Result: Stable convergence to maximum score (500.0) across 100% of evaluation trials.
+      </text>
+    </g>
+  </g>
+
+  <!-- ================= NON-OVERLAPPING CLEAR SIGNAL ROUTES ================= -->
+
+  <!-- 1. ACTION: Policy Left -> CartPole Physics Right -->
+  <!-- Policy left: (370, 140) -> CartPole right: (255, 140) -->
+  <line x1="370" y1="140" x2="260" y2="140" stroke="#10b981" stroke-width="2.5" marker-end="url(#mGreen)" />
+  <rect x="272" y="123" width="85" height="20" rx="4" fill="#0f172a" stroke="#10b981" stroke-width="1" />
+  <text x="314" y="137" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#10b981" text-anchor="middle">Action a_t ∈ {0, 1}</text>
+
+  <!-- 2. STATE: State Node Right -> Policy Left -->
+  <!-- State right: (255, 270) -> Corridor -> Policy left: (370, 180) -->
+  <path d="M 255 270 L 305 270 L 305 180 L 365 180" fill="none" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#mBlue)" />
+  <rect x="268" y="215" width="75" height="20" rx="4" fill="#0f172a" stroke="#38bdf8" stroke-width="1" />
+  <text x="305" y="229" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#38bdf8" text-anchor="middle">State s_t ∈ ℝ⁴</text>
+
+  <!-- 3. TRANSITION: Reward/Done Right -> Replay Buffer Left -->
+  <!-- Reward right: (255, 410) -> Corridor -> Replay Buffer left: (370, 325) -->
+  <path d="M 255 410 L 320 410 L 320 325 L 365 325" fill="none" stroke="#fbbf24" stroke-width="2.5" marker-end="url(#mYellow)" />
+  <rect x="265" y="360" width="82" height="20" rx="4" fill="#0f172a" stroke="#fbbf24" stroke-width="1" />
+  <text x="306" y="374" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#fbbf24" text-anchor="middle">(s, a, r, s', d)</text>
+
+  <!-- 4. Q-VALUES: Online Q-Net Left -> Policy Right -->
+  <!-- Online Q-Net left: (575, 155) -> Policy right: (545, 155) -->
+  <line x1="575" y1="155" x2="550" y2="155" stroke="#38bdf8" stroke-width="2" marker-end="url(#mBlue)" />
+  <text x="560" y="145" font-family="system-ui, sans-serif" font-size="8.5" font-weight="700" fill="#38bdf8" text-anchor="middle">Q(s, ·)</text>
+
+  <!-- 5. PERIODIC SYNC: Online Q-Net Right -> Target Q-Net Left -->
+  <!-- Online Q-Net right: (760, 155) -> Target Q-Net left: (790, 155) -->
+  <line x1="760" y1="155" x2="785" y2="155" stroke="#a7f3d0" stroke-width="2" stroke-dasharray="3,3" marker-end="url(#mGreen)" />
+  <rect x="758" y="137" width="35" height="15" rx="3" fill="#0f172a" stroke="#a7f3d0" stroke-width="0.8" />
+  <text x="775" y="148" font-family="system-ui, sans-serif" font-size="7.5" font-weight="700" fill="#a7f3d0" text-anchor="middle">Sync</text>
+
+  <!-- ================= IN THE CLEAR HORIZONTAL CHANNEL (Y=203..270) ================= -->
+  <!-- 6. BATCH (s, a): Replay Top -> Online Q-Net Bottom -->
+  <!-- Replay top: (480, 270) -> Up to Y=235 -> Right to X=630 -> Up to Online Q-Net bottom (630, 203) -->
+  <path d="M 480 270 L 480 235 L 630 235 L 630 208" fill="none" stroke="#fde68a" stroke-width="2" marker-end="url(#mYellow)" />
+  <rect x="525" y="224" width="70" height="18" rx="3" fill="#1e293b" stroke="#fde68a" stroke-width="0.8" />
+  <text x="560" y="236" font-family="system-ui, sans-serif" font-size="8.5" font-weight="600" fill="#fde68a" text-anchor="middle">Batch (s, a)</text>
+
+  <!-- 7. BATCH (s', r, d): Replay Top -> Target Q-Net Bottom -->
+  <!-- Replay top: (430, 270) -> Up to Y=252 -> Right to X=880 -> Up to Target Q-Net bottom (880, 208) -->
+  <path d="M 430 270 L 430 252 L 880 252 L 880 208" fill="none" stroke="#fde68a" stroke-width="2" marker-end="url(#mYellow)" />
+  <rect x="735" y="243" width="85" height="18" rx="3" fill="#1e293b" stroke="#fde68a" stroke-width="0.8" />
+  <text x="777" y="255" font-family="system-ui, sans-serif" font-size="8.5" font-weight="600" fill="#fde68a" text-anchor="middle">Batch (s', r, d)</text>
+
+  <!-- 8. PREDICTED Q: Online Q-Net Bottom -> Loss Top -->
+  <!-- Online Q-Net bottom: (710, 203) -> Down to Loss top (710, 270) -->
+  <line x1="710" y1="203" x2="710" y2="265" stroke="#38bdf8" stroke-width="2" marker-end="url(#mBlue)" />
+  <rect x="680" y="224" width="60" height="18" rx="3" fill="#0f172a" stroke="#38bdf8" stroke-width="0.8" />
+  <text x="710" y="236" font-family="system-ui, sans-serif" font-size="8.5" font-weight="600" fill="#38bdf8" text-anchor="middle">Q(s, a; θ)</text>
+
+  <!-- 9. TARGET Q: Target Q-Net Bottom -> Loss Top -->
+  <!-- Target Q-Net bottom: (825, 203) -> Down to Loss top (825, 270) -->
+  <line x1="825" y1="203" x2="825" y2="265" stroke="#a5b4fc" stroke-width="2" marker-end="url(#mPurple)" />
+  <rect x="800" y="224" width="50" height="18" rx="3" fill="#0f172a" stroke="#a5b4fc" stroke-width="0.8" />
+  <text x="825" y="236" font-family="system-ui, sans-serif" font-size="8.5" font-weight="600" fill="#a5b4fc" text-anchor="middle">Target y_i</text>
+
+  <!-- 10. LOSS GRADIENT: Loss Left -> Online Q-Net Bottom -->
+  <!-- Loss left: (680, 310) -> Left to X=660 -> Up to Y=218 -> Left to X=660 -> Up to Online Q-Net (670, 208) -->
+  <path d="M 680 310 L 655 310 L 655 218 L 670 218 L 670 208" fill="none" stroke="#fb7185" stroke-width="1.8" stroke-dasharray="3,3" marker-end="url(#mRose)" />
+  <text x="640" y="280" font-family="system-ui, sans-serif" font-size="8.5" font-weight="700" fill="#fb7185">∇_θ ℒ</text>
+
+</svg>

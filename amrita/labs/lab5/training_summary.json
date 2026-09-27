@@ -1,0 +1,115 @@
+{
+  "application": "CartPole Balancing (CartPole-v1)",
+  "algorithm": "Deep Q-Network (DQN)",
+  "total_episodes": 300,
+  "solved_episode": null,
+  "target_threshold": 195.0,
+  "final_100_avg_reward": 67.45,
+  "evaluation_trials": [
+    500.0,
+    500.0,
+    500.0,
+    500.0,
+    500.0,
+    500.0,
+    500.0,
+    500.0,
+    500.0,
+    500.0
+  ],
+  "mean_evaluation_reward": 500.0,
+  "success_rate_percent": 100.0,
+  "milestones": [
+    {
+      "episode": 1,
+      "reward": 11.0,
+      "moving_avg_100": 11.0,
+      "epsilon": 0.995,
+      "loss": 0.0
+    },
+    {
+      "episode": 25,
+      "reward": 18.0,
+      "moving_avg_100": 19.96,
+      "epsilon": 0.8822,
+      "loss": 0.0445
+    },
+    {
+      "episode": 50,
+      "reward": 16.0,
+      "moving_avg_100": 22.92,
+      "epsilon": 0.7783,
+      "loss": 0.0475
+    },
+    {
+      "episode": 75,
+      "reward": 26.0,
+      "moving_avg_100": 27.19,
+      "epsilon": 0.6866,
+      "loss": 0.0484
+    },
+    {
+      "episode": 100,
+      "reward": 46.0,
+      "moving_avg_100": 33.36,
+      "epsilon": 0.6058,
+      "loss": 0.0519
+    },
+    {
+      "episode": 125,
+      "reward": 36.0,
+      "moving_avg_100": 43.56,
+      "epsilon": 0.5344,
+      "loss": 0.0774
+    },
+    {
+      "episode": 150,
+      "reward": 8.0,
+      "moving_avg_100": 50.88,
+      "epsilon": 0.4715,
+      "loss": 0.1262
+    },
+    {
+      "episode": 175,
+      "reward": 15.0,
+      "moving_avg_100": 55.62,
+      "epsilon": 0.4159,
+      "loss": 0.1574
+    },
+    {
+      "episode": 200,
+      "reward": 95.0,
+      "moving_avg_100": 57.27,
+      "epsilon": 0.367,
+      "loss": 0.1462
+    },
+    {
+      "episode": 225,
+      "reward": 110.0,
+      "moving_avg_100": 57.4,
+      "epsilon": 0.3237,
+      "loss": 0.1756
+    },
+    {
+      "episode": 250,
+      "reward": 45.0,
+      "moving_avg_100": 59.26,
+      "epsilon": 0.2856,
+      "loss": 0.1461
+    },
+    {
+      "episode": 275,
+      "reward": 56.0,
+      "moving_avg_100": 61.38,
+      "epsilon": 0.252,
+      "loss": 0.2612
+    },
+    {
+      "episode": 300,
+      "reward": 46.0,
+      "moving_avg_100": 67.45,
+      "epsilon": 0.2223,
+      "loss": 0.2934
+    }
+  ]
+}

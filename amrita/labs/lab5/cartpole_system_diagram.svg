@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" width="100%" height="100%">
+  <defs>
+    <!-- Gradients -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+    <linearGradient id="cartGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#0284c7" />
+    </linearGradient>
+    <linearGradient id="poleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+    <linearGradient id="trackGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#475569" />
+      <stop offset="50%" stop-color="#64748b" />
+      <stop offset="100%" stop-color="#475569" />
+    </linearGradient>
+    
+    <!-- Markers -->
+    <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" />
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f43f5e" />
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#10b981" />
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" />
+    </marker>
+
+    <!-- Filters -->
+    <filter id="dropGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#0284c7" flood-opacity="0.35" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="920" height="430" rx="16" fill="url(#bgGrad)" stroke="#334155" stroke-width="1.5" />
+
+  <!-- Title Badge -->
+  <g transform="translate(35, 22)">
+    <rect width="360" height="34" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1" />
+    <text x="180" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#38bdf8" text-anchor="middle" letter-spacing="0.5">CARTPOLE-v1 DYNAMICAL SYSTEM MODEL</text>
+  </g>
+
+  <!-- Track Base -->
+  <rect x="70" y="305" width="780" height="8" rx="4" fill="url(#trackGrad)" />
+  <!-- Track Limits -->
+  <line x1="70" y1="290" x2="70" y2="320" stroke="#f43f5e" stroke-width="3" stroke-dasharray="4" />
+  <line x1="850" y1="290" x2="850" y2="320" stroke="#f43f5e" stroke-width="3" stroke-dasharray="4" />
+  <text x="70" y="340" font-family="system-ui, sans-serif" font-size="11.5" fill="#f43f5e" text-anchor="middle" font-weight="600">-2.4 m (Left Boundary)</text>
+  <text x="850" y="340" font-family="system-ui, sans-serif" font-size="11.5" fill="#f43f5e" text-anchor="middle" font-weight="600">+2.4 m (Right Boundary)</text>
+  <text x="460" y="340" font-family="system-ui, sans-serif" font-size="11.5" fill="#94a3b8" text-anchor="middle">Track Origin (x = 0.0 m)</text>
+  <circle cx="460" cy="309" r="4" fill="#94a3b8" />
+
+  <!-- Ground Hash Marks -->
+  <path d="M 110 315 l -15 15 M 170 315 l -15 15 M 230 315 l -15 15 M 290 315 l -15 15 M 350 315 l -15 15 M 410 315 l -15 15 M 470 315 l -15 15 M 530 315 l -15 15 M 590 315 l -15 15 M 650 315 l -15 15 M 710 315 l -15 15 M 770 315 l -15 15 M 830 315 l -15 15" stroke="#334155" stroke-width="1.5" />
+
+  <!-- Cart Body -->
+  <g transform="translate(380, 240)" filter="url(#dropGlow)">
+    <rect width="160" height="55" rx="10" fill="url(#cartGrad)" stroke="#7dd3fc" stroke-width="1.5" />
+    <text x="80" y="30" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">Cart (M = 1.0 kg)</text>
+    <text x="80" y="47" font-family="system-ui, sans-serif" font-size="10" fill="#e0f2fe" text-anchor="middle">State: [x, dx/dt]</text>
+  </g>
+
+  <!-- Cart Wheels -->
+  <circle cx="415" cy="300" r="10" fill="#0f172a" stroke="#94a3b8" stroke-width="2.5" />
+  <circle cx="415" cy="300" r="4" fill="#38bdf8" />
+  <circle cx="505" cy="300" r="10" fill="#0f172a" stroke="#94a3b8" stroke-width="2.5" />
+  <circle cx="505" cy="300" r="4" fill="#38bdf8" />
+
+  <!-- ================= ACTION FORCES & LABELS (CLEAR MARGINS) ================= -->
+  <!-- Action a=0 (Push Left) -->
+  <!-- Box: X=140..235, Y=245..285 (W=95, H=40) -->
+  <rect x="140" y="245" width="95" height="40" rx="8" fill="#1e293b" stroke="#f43f5e" stroke-width="1.2" />
+  <text x="187" y="262" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#f43f5e" text-anchor="middle">Action a = 0</text>
+  <text x="187" y="276" font-family="system-ui, sans-serif" font-size="9" fill="#fda4af" text-anchor="middle">-10 N (Push Left)</text>
+  <!-- Arrow from X=365 (cart left) to X=250 (box right) -> 15px clearance! -->
+  <line x1="365" y1="265" x2="250" y2="265" stroke="#f43f5e" stroke-width="2.8" marker-end="url(#arrowRed)" />
+
+  <!-- Action a=1 (Push Right) -->
+  <!-- Box: X=685..780, Y=245..285 (W=95, H=40) -->
+  <rect x="685" y="245" width="95" height="40" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="1.2" />
+  <text x="732" y="262" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#10b981" text-anchor="middle">Action a = 1</text>
+  <text x="732" y="276" font-family="system-ui, sans-serif" font-size="9" fill="#a7f3d0" text-anchor="middle">+10 N (Push Right)</text>
+  <!-- Arrow from X=555 (cart right) to X=670 (box left) -> 15px clearance! -->
+  <line x1="555" y1="265" x2="670" y2="265" stroke="#10b981" stroke-width="2.8" marker-end="url(#arrowGreen)" />
+
+  <!-- ================= VERTICAL AXIS & POLE ================= -->
+  <!-- Vertical Reference Line -->
+  <line x1="460" y1="240" x2="460" y2="65" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,5" />
+  <text x="460" y="55" font-family="system-ui, sans-serif" font-size="10.5" fill="#94a3b8" text-anchor="middle">Vertical Reference (0 rad)</text>
+
+  <!-- Tilted Pole: Pivot at (460, 240), Rotated 14 degrees -->
+  <g transform="rotate(14 460 240)">
+    <rect x="454" y="75" width="12" height="165" rx="6" fill="url(#poleGrad)" stroke="#fef3c7" stroke-width="1" />
+    <circle cx="460" cy="82" r="7" fill="#fbbf24" stroke="#d97706" stroke-width="2" />
+    <text x="460" y="60" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#fef08a" text-anchor="middle">m = 0.1 kg</text>
+  </g>
+
+  <!-- Pivot Hinge Pin -->
+  <circle cx="460" cy="240" r="8" fill="#0f172a" stroke="#f8fafc" stroke-width="2.5" />
+  <circle cx="460" cy="240" r="3" fill="#38bdf8" />
+
+  <!-- Angle θ Arc & Label (Cleanly separated) -->
+  <path d="M 460 160 A 80 80 0 0 1 479 162" fill="none" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrowOrange)" />
+  <g transform="translate(485, 175)">
+    <text x="0" y="0" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#fbbf24">Angle θ</text>
+    <text x="0" y="14" font-family="system-ui, sans-serif" font-size="9.5" fill="#fef08a">Fail: |θ| &gt; 12°</text>
+  </g>
+
+  <!-- Angular Velocity Vector dθ/dt (Cleanly positioned at top right of pole) -->
+  <path d="M 505 85 A 40 40 0 0 1 535 105" fill="none" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)" />
+  <text x="545" y="95" font-family="system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#38bdf8">dθ/dt (rad/s)</text>
+
+  <!-- Gravity Vector (Downwards, well clear of labels) -->
+  <line x1="535" y1="120" x2="535" y2="165" stroke="#f43f5e" stroke-width="2" marker-end="url(#arrowRed)" />
+  <text x="545" y="148" font-family="system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#f43f5e">g = 9.8 m/s²</text>
+
+  <!-- ================= STATE VECTOR LEGEND BOX ================= -->
+  <!-- Bounds: X=650, Y=22, W=245, H=155 -->
+  <g transform="translate(650, 22)">
+    <rect width="245" height="155" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5" />
+    <text x="15" y="24" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#f8fafc">4D STATE SPACE [s_t ∈ ℝ⁴]</text>
+    <line x1="15" y1="32" x2="230" y2="32" stroke="#334155" stroke-width="1" />
+    
+    <circle cx="25" cy="50" r="4" fill="#38bdf8" />
+    <text x="36" y="54" font-family="system-ui, sans-serif" font-size="10.5" fill="#cbd5e1">s[0] : Cart Position x (m)</text>
+    
+    <circle cx="25" cy="74" r="4" fill="#38bdf8" />
+    <text x="36" y="78" font-family="system-ui, sans-serif" font-size="10.5" fill="#cbd5e1">s[1] : Cart Velocity dx/dt (m/s)</text>
+    
+    <circle cx="25" cy="98" r="4" fill="#fbbf24" />
+    <text x="36" y="102" font-family="system-ui, sans-serif" font-size="10.5" fill="#cbd5e1">s[2] : Pole Angle θ (rad)</text>
+    
+    <circle cx="25" cy="122" r="4" fill="#fbbf24" />
+    <text x="36" y="126" font-family="system-ui, sans-serif" font-size="10.5" fill="#cbd5e1">s[3] : Angular Velocity dθ/dt</text>
+    
+    <text x="122" y="144" font-family="system-ui, sans-serif" font-size="10" fill="#10b981" font-weight="600" text-anchor="middle">Reward: r_t = +1.0 per upright step</text>
+  </g>
+</svg>
