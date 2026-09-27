@@ -12,6 +12,7 @@
 ## 1. Title
 
 **Deep Q-Network (DQN) Implementation and Empirical Performance Analysis for the Inverted Pendulum CartPole Balancing Benchmark**
+**Code and artefacts - [https://github.com/samratkar/drl/tree/main/amrita/labs/lab5](https://github.com/samratkar/drl/tree/main/amrita/labs/lab5)**
 
 ---
 
